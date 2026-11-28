@@ -1,0 +1,180 @@
+<div class="users container">
+  <app-section-header [title]="title" [breadcrumbs]="breadcrumbs"></app-section-header>
+
+  <div class="users-block">
+    <div class="users-header">
+      <input type="text" [(ngModel)]="searchTerm" (input)="filterUsers()" placeholder="Поиск пользователя..."
+             class=""/>
+      <button (click)="openModal('create')" class="btn btn-success">
+        <i class="fa fa-user-plus" aria-hidden="true"></i>
+        <span>Создать пользователя</span>
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table">
+        <thead class="table-head">
+        <tr>
+          <th>#</th>
+          <th>Имя</th>
+          <th>Фамилия</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Роль</th>
+          <th>Создан</th>
+          <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody class="table-body">
+          @if (pagedUsers.length > 0) {
+            @for (user of pagedUsers; let i = $index; track user.id) {
+              <tr class="border-t">
+                <td>{{ i + 1 }}</td>
+                <td>{{ user.firstName }}</td>
+                <td>{{ user.lastName }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.roleName }}</td>
+                <td>{{ user.createdAt | date: 'dd.MM.yyyy, hh:mm' }}</td>
+                <td class="table-actions">
+                  <div class="common-icon" (click)="openModal('view', user)">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                  </div>
+                  <div class="common-icon" (click)="openModal('edit', user)">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                  </div>
+                  <div class="common-icon" (click)="onDeleteUser(user.id)">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="7" class="empty-table ">
+                По вашему запросу ничего не найдено
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (pagedUsers.length > 0) {
+        <div class="pagination">
+          <button class="page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">←</button>
+          @for (page of pages; track page) {
+            <button (click)="goToPage(page)" class="page-btn" [ngClass]="{ active: currentPage === page }">
+              {{ page }}
+            </button>
+          }
+          <button class="page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">→
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (isModalOpen) {
+    <div class="modal-backdrop" (click)="closeModal()"></div>
+
+    <div class="modal">
+      <div class="cross-icon" (click)="closeModal()">
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </div>
+
+      <h3 class="modal-title">
+        @switch (modalMode) {
+          @case ('create') {
+            Создание пользователя
+          }
+          @case ('edit') {
+            Редактирование пользователя
+          }
+          @case ('view') {
+            Просмотр пользователя
+          }
+        }
+      </h3>
+
+      <form class="profile-form" [formGroup]="userForm">
+        <label>
+          Имя:
+          <input type="text" formControlName="firstName" [readonly]="modalMode === 'view'"/>
+        </label>
+
+        <label>
+          Фамилия:
+          <input type="text" formControlName="lastName" [readonly]="modalMode === 'view'"/>
+        </label>
+
+        <label>
+          Username:
+          <input type="text" formControlName="username" [readonly]="modalMode === 'view'"/>
+        </label>
+
+        <label>
+          Email:
+          <input type="email" formControlName="email" [readonly]="modalMode === 'view'"/>
+        </label>
+
+        @if (modalMode === 'create') {
+          <label>
+            Пароль:
+            <input type="password" formControlName="password"/>
+          </label>
+        }
+
+        @if (modalMode === 'view') {
+          <label>
+            Роль:
+            <input type="text" formControlName="roleName" readonly/>
+          </label>
+        }
+      </form>
+
+      <div class="modal-actions">
+        @if (modalMode === 'edit') {
+          <button class="btn btn-success" (click)="openRoleModal()">Назначить роль</button>
+          <button class="btn btn-primary" (click)="onEditUser()">Сохранить</button>
+          <button class="btn btn-danger" (click)="closeModal()">Отмена</button>
+        }
+        @if (modalMode === 'create') {
+          <button class="btn btn-primary" (click)="onCreateUser()">Создать</button>
+          <button class="btn btn-danger" (click)="closeModal()">Отмена</button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (isRoleModalOpen) {
+    <div class="modal-backdrop" (click)="closeRoleModal()"></div>
+
+    <div class="modal">
+      <div class="cross-icon" (click)="closeRoleModal()">
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </div>
+
+      <h3 class="modal-title">
+        Назначить роль
+      </h3>
+
+      <form class="profile-form" [formGroup]="roleForm">
+        <label>
+          Роль:
+          <select formControlName="roleId" class="w-full mt-1 p-2 border rounded bg-white">
+            <option [ngValue]="null" disabled>Выберите роль</option>
+            @for (role of roles; track role.id) {
+              <option [ngValue]="role.id">
+                {{ role.name }}
+              </option>
+            }
+          </select>
+        </label>
+      </form>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" (click)="onSaveRole()">Сохранить</button>
+        <button class="btn btn-danger" (click)="closeRoleModal()">Отмена</button>
+      </div>
+    </div>
+  }
+</div>

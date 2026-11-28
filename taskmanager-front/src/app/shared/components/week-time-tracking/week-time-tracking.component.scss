@@ -1,0 +1,139 @@
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+
+  button {
+    color: var(--text-color);
+    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    border-radius: 4px;
+    background-color: var(--sidebar-background);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: var(--hover-background);
+    }
+
+    &:disabled {
+      background-color: var(--sidebar-background);
+      cursor: not-allowed;
+      opacity: .5;
+    }
+  }
+
+  .week-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+  }
+}
+
+.weekly-tracking-container {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+
+  .week-items {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    scrollbar-color: rgba(255, 255, 255, 0.4) rgba(0, 0, 0, 0.1490196078);
+    scrollbar-width: auto;
+    gap: 4px;
+
+    .week-item {
+      padding: 10px 5px;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      height: 100%;
+      background-color: var(--sidebar-background);
+      border-radius: 6px;
+
+      &.weekend {
+        background-color: var(--weekand-background);
+      }
+
+      .wrapper {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        .day {
+          font-weight: 500;
+          font-size: 14px;
+          color: var(--text-color);
+          opacity: .7;
+          margin-bottom: 10px;
+        }
+
+        .day-summary {
+          padding: 2px 5px;
+          max-width: max-content;
+          font-size: 13px;
+          color: var(--text-color);
+          background-color: var(--hover-background);
+          border-radius: 4px;
+
+          &.green-color {
+            background-color: var(--time-complete-color);
+          }
+
+          &.yellow-color {
+            background-color: var(--time-warning-color);
+          }
+        }
+      }
+
+      .empty {
+        color: var(--text-color);
+        font-size: 13px;
+        font-style: italic;
+        opacity: .5;
+      }
+
+      .card-item {
+        padding: 10px 5px;
+        font-size: 14px;
+        background-color: var(--card-background);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+
+        .card-name {
+          font-weight: 600;
+          color: var(--text-color);
+        }
+
+        .time {
+          padding: 2px;
+          font-size: 13px;
+          color: var(--text-color);
+          background-color: var(--time-background);
+          border-radius: 4px;
+        }
+
+        &:hover {
+          .card-name {
+            color: var(--accent-text-color);
+          }
+        }
+      }
+    }
+  }
+}

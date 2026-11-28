@@ -1,0 +1,132 @@
+@use "../../../../styles/variables" as vars;
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: var(--sidebar-background);
+  border-right: 1px solid var(--border-color);
+
+  .logo {
+    position: relative;
+    height: 60px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .sidebar-toggle {
+      width: 24px;
+      height: 24px;
+      position: absolute;
+      top: 50%;
+      right: -14px;
+      transform: translateY(-50%);
+      font-size: 13px;
+      background-color: var(--sidebar-background);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+    }
+  }
+
+  .sidebar-title {
+    padding: 10px 5px 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--sidebar-text-color);
+  }
+
+  .navigation {
+    padding: 10px 5px;
+
+    .navigation-list {
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      .navigation-item {
+        padding: 10px;
+        color: var(--sidebar-text-color);
+        cursor: pointer;
+
+        &.no-boards {
+          opacity: .7;
+
+          &:hover, &.active {
+            color: var(--text-color);
+            border-radius: 0;
+            background-color: transparent;
+            cursor: unset;
+          }
+        }
+
+        .navigation-link {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        &:hover, &.active {
+          color: var(--accent-text-color);
+          border-radius: 10px;
+          background-color: var(--hover-background)
+        }
+
+        &.navigation-accordion {
+          padding: 0;
+
+          .navigation-list {
+            position: relative;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            padding-left: 20px;
+
+            &.opened {
+              max-height: 200px;
+            }
+
+            &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 14px;
+              width: 1px;
+              height: 200px;
+              background-color: var(--sidebar-text-color)
+            }
+          }
+
+          > .navigation-link {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            span {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .arrow {
+              transition: transform 0.3s ease-in-out;
+
+              &.rotate {
+                transform: rotate(180deg);
+              }
+            }
+          }
+
+          &:hover, &.active {
+            color: var(--accent-text-color);
+            border-radius: 0;
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+}

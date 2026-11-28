@@ -1,0 +1,290 @@
+@if (card$ | async; as card) {
+  <div class="card" [ngClass]="card.priority" (click)="openModal(card.id)">
+    <h4 class="card-title">{{ card.title }}</h4>
+
+    @if (selectedCardMemberDetails$ | async; as selectedMembers) {
+      <div class="card-members">
+        @for (member of selectedMembers; track member.memberId) {
+          <app-user-avatar [fullName]="member.fullName" extraClass="small"/>
+        }
+      </div>
+    }
+  </div>
+}
+
+<!-- Модалка карточки -->
+@if (modalOpen) {
+  <div class="modal-backdrop" (click)="closeModal()"></div>
+
+  <div class="modal">
+    <div class="modal-left">
+      <div class="card-short-info">
+        @if (cardCreator$ | async; as cardCreator) {
+          <p class="card-short-info-text"> Автор
+            <span>{{ cardCreator.fullName }}</span> {{ getCreatedOrUpdatedAgo(card.createdAt) }} </p>
+        }
+        <p class="card-short-info-text">Обновлено около {{ getCreatedOrUpdatedAgo(card.createdAt) }}</p>
+      </div>
+      <div class="modal-header">
+        @if (isEditing) {
+          <div class="card-form">
+            <input class="card-input" type="text" [value]="card.title" [(ngModel)]="updatedTitle"
+                   placeholder="Введите название карточки" maxlength="50"/>
+            <quill-editor [(ngModel)]="updatedDescription" [modules]="editorModules"
+                          placeholder="Введите описание задачи"></quill-editor>
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary" (click)="onUpdateCard(card)">Сохранить</button>
+              <button type="button" class="btn btn-danger" (click)="closeEditModal()">Отмена</button>
+            </div>
+          </div>
+        } @else {
+          <div class="wrapper">
+            <h3 class="modal-title">{{ card.title }}</h3>
+            <div class="card-action">
+              <div class="common-icon card-edit" (click)="startCardEditing()">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+              </div>
+              <div class="common-icon card-archive" (click)="onArchiveCard(card.id)"
+                   *hasRole="['admin', 'super-admin']">
+                <i class="fa fa-archive" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-description" [innerHTML]="card.description ? safeDescription : 'Описание отсутствует'"></div>
+        }
+      </div>
+      <div class="modal-user-actions">
+        <div class="user-actions-header">
+          <h3 class="user-action-title">
+            <i class="fa fa-list" aria-hidden="true"></i>
+            Действия
+          </h3>
+          <div class="user-action-details" (click)="toggleDetails()">
+            {{ showDetails ? 'Скрыть подробности' : 'Показать подробности' }}
+          </div>
+        </div>
+        <div class="user-actions-body">
+          @if (!showDetails) {
+            @if (this.showTimeForm) {
+              <div class="tracking-time-form">
+                <div class="title">Затраченное время</div>
+                @if (currentUser$ | async; as user) {
+                  <div class="user-info">{{ user.fullName }}</div>
+                }
+                <div class="wrapper">
+                  <div class="date">
+                    <input class="card-date-picker" placeholder="" ngxDaterangepickerMd [(ngModel)]="selectedDate"
+                           [singleDatePicker]="true" [autoApply]="true" [locale]="{ format: 'DD.MM.YYYY' }"/>
+                  </div>
+                  <div class="time">
+                    <input class="card-date-picker" placeholder="1д 1ч 1м" type="text" [(ngModel)]="timeInput"/>
+                    <div class="description">
+                      1 день = 8 ч
+                    </div>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="btn btn-primary" (click)="submitTimeTracking()">Добавить затраченное время</button>
+                  <button (click)="closeTimeForm()" class="btn btn-danger">Отменить</button>
+                </div>
+              </div>
+              @if (userTime$ | async; as userTime) {
+                <div class="card-actions-log time-log">
+                  @for (time of userTime; track time.id) {
+                    <div class="card-action">
+                      <div class="icon">
+                        <i class="fa fa-clock" aria-hidden="true"></i>
+                      </div>
+                      @if (editingTrackingId !== time.id) {
+                        <div class="content">
+                          <div class="action-info">
+                            <p class="name">{{ time.fullName }}</p>
+                          </div>
+                          <div class="action-details">
+                            <div class="info">
+                              <p class="date">{{ time.date | date: 'd MMM y' }}</p>
+                              <p class="time">
+                                {{ time.totalTime.hours ? time.totalTime.hours + 'ч' : '' }}
+                                {{ time.totalTime.minutes ? time.totalTime.minutes + 'м' : '' }}
+                              </p>
+                            </div>
+                            @if (currentUser$ | async; as user) {
+                              @if (time.userId === user.userId) {
+                                <div class="actions">
+                                  <div class="common-icon" (click)="startTimeTrackingEditing(time)">
+                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                  </div>
+                                  <div class="common-icon">
+                                    <i class="fa fa-archive" aria-hidden="true" (click)="onDeleteTimeTracking(time.id)"></i>
+                                  </div>
+                                </div>
+                              }
+                            }
+                          </div>
+                        </div>
+                      } @else {
+                        <div class="time-edit-form">
+                          <div class="action-info">
+                            <p class="name">{{ time.fullName }}</p>
+                          </div>
+                          <div class="wrapper">
+                            <div class="date">
+                              <input ngxDaterangepickerMd
+                                     [singleDatePicker]="true"
+                                     [autoApply]="true"
+                                     [locale]="{ format: 'DD.MM.YYYY' }"
+                                     [(ngModel)]="updatedDate"
+                              />
+                            </div>
+                            <div class="time">
+                              <input type="text"
+                                     placeholder="2д 3ч 30м"
+                                     [(ngModel)]="updatedTimeInput"/>
+                              <div class="description">
+                                1 день = 8 ч
+                              </div>
+                            </div>
+                          </div>
+                          <div class="actions">
+                            <button class="btn btn-primary" (click)="onUpdateTimeTracking()">Сохранить
+                            </button>
+                            <button (click)="cancelTimeTrackingEditing()" class="btn btn-danger">Отменить</button>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            } @else {
+              <div class="user-action new-comment">
+                <div class="comment-block">
+                  <quill-editor [(ngModel)]="newCommentText" [modules]="editorModules"
+                                placeholder="Введите комментарий"></quill-editor>
+                  <div class="comment-actions">
+                    <button (click)="onCreateComment()" [disabled]="!isContentValid()" class="btn btn-primary">Отправить</button>
+                  </div>
+                </div>
+              </div>
+              <div class="add-time" (click)="openTimeForm()">
+                <i class="fa fa-clock" aria-hidden="true"></i>
+                Добавить затраченное время
+              </div>
+              @if (cardComments$ | async; as cardComments) {
+                @if (cardComments.length > 0) {
+                  @for (cardComment of cardComments; track cardComment.id) {
+                    <app-card-comment [cardComment]="cardComment" [boardMembers]="boardMembers"></app-card-comment>
+                  }
+                } @else {
+                  <div class="empty-block">
+                    Комментарии к этой карточке пока отсутствуют
+                  </div>
+                }
+              }
+            }
+          } @else {
+            @if (enrichedActions$ | async; as actions) {
+              @if (actions.length > 0) {
+                <div class="card-actions-log">
+                  @for (a of actions; track a.id) {
+                    <div class="card-action">
+                      <div class="icon">
+                        <i class="fa fa-clock" aria-hidden="true"></i>
+                      </div>
+                      <div class="content">
+                        <div class="action-info">
+                          <p class="name">{{ a.fullName }}</p> <p class="date">{{ a.createdAt | date: 'short' }}</p>
+                        </div>
+                        <div class="action-details">
+                          {{ a.details }}
+                          @if (a.targetFullName) {
+                            <span class="name">{{ a.targetFullName }}</span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="empty-block">
+                  С этой карточкой еще не было совершено никаких действий
+                </div>
+              }
+            }
+          }
+        </div>
+      </div>
+    </div>
+    <div class="modal-right">
+      <div class="cross-icon" (click)="closeModal()">
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </div>
+      <div class="card-options">
+        <div class="card-option">
+          <label class="card-option-label">Статус</label>
+          <app-card-select [items]="statusOptions" bindLabel="label" bindValue="value"
+                           [clearable]="false" [(selected)]="card.boardColumnId"
+                           (selectedChange)="onStatusChange($event, card)"/>
+        </div>
+        <div class="card-option">
+          <label class="card-option-label">Приоритет</label>
+          <app-card-select [items]="priorityOptions" bindLabel="label" bindValue="value"
+                           [placeholder]="'Нет приоритета'"
+                           [(selected)]="card.priority" (selectedChange)="onPriorityChange($event, card)"/>
+        </div>
+        <div class="card-option">
+          <label class="card-option-label">Исполнитель</label>
+          @if (selectedCardMembers$ | async; as selectedMembers) {
+            @if (cardMemberOptions$ | async; as cardMemberOptions) {
+              <app-card-select
+                [items]="cardMemberOptions"
+                bindLabel="label"
+                bindValue="value"
+                [placeholder]="'Нет исполнителя'"
+                [selected]="selectedMembers"
+                [multiple]="true"
+                (selectedChange)="onCardMemberChange($event, selectedMembers)"
+              />
+            }
+          }
+
+        </div>
+
+        <div class="card-option">
+          <div class="card-option-label">Срок</div>
+          <input class="card-date-picker" placeholder="Выберите срок" ngxDaterangepickerMd [(ngModel)]="dueDate"
+                 [singleDatePicker]="true" [autoApply]="true" [locale]="{ format: 'DD.MM.YYYY' }"
+                 (ngModelChange)="onDueDateChange($event, card)"/>
+        </div>
+
+        <div class="card-option">
+          <div class="card-option-label">Общее затраченное время</div>
+          <div class="card-option-text time-tracking">
+            @if (totalTime$ | async; as time) {
+              <span>
+                {{ time.hours ? time.hours + 'ч ' : '' }}
+                {{ time.minutes ? time.minutes + 'м' : '' }}
+              </span>
+            } @else {
+              <span>?</span>
+            }
+          </div>
+        </div>
+
+        @if (totalTimeByUser$ | async; as time) {
+          @if (time.hours || time.minutes) {
+            <div class="card-option">
+              <div class="card-option-label">Ваше затраченное время</div>
+              <div class="card-option-text time-tracking">
+        <span>
+          {{ time.hours ? time.hours + 'ч ' : '' }}
+          {{ time.minutes ? time.minutes + 'м' : '' }}
+        </span>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

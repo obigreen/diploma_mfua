@@ -1,0 +1,82 @@
+<div class="board-admin container">
+  @if (selectedBoard$ | async; as board) {
+    <app-section-header [title]="board.title" [breadcrumbs]="breadcrumbs"></app-section-header>
+
+    <div class="content">
+      <div class="board-info">
+        <div class="bg-icon">
+          <i class="fa fa-info-circle" aria-hidden="true"></i>
+        </div>
+        <h3 class="title">Информация о доске</h3>
+        <div class="info-group">
+          <span>Название:</span> {{ board.title }}
+        </div>
+        <div class="info-group">
+          <span>Описание:</span>
+          <p>{{ board.description }}</p>
+        </div>
+        @if (boardOwner$ | async; as boardOwner) {
+          <div class="info-group">
+            <span>Создатель:</span>
+            <p>{{ boardOwner.fullName }} ({{ boardOwner.username }})</p>
+          </div>
+        }
+        <div class="info-group">
+          <span>Дата создания:</span>
+          <p>{{ board.createdAt | date: 'short' }}</p>
+        </div>
+      </div>
+      <div class="board-members">
+        <div class="board-members-header">
+          <h3 class="title">Участники доски</h3>
+          <div class="wrapper">
+            @if (inviteLink$ | async; as inviteLink) {
+              <div class="common-icon invite-icon" (click)="copyInviteLink(inviteLink)">
+                <i class="fa fa-link" aria-hidden="true"></i>
+              </div>
+              <button class="btn btn-danger" (click)="onDeleteInviteLink()">Удалить ссылку-приглашение</button>
+            } @else {
+              <button class="btn btn-success" (click)="onGenerateInviteLink()">Создать ссылку-приглашение</button>
+            }
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="members-table">
+            <thead>
+            <tr>
+              <th>#</th>
+              <th>Участник</th>
+              <th>Роль</th>
+              <th>username</th>
+              <th>email</th>
+              <th>Присоединился</th>
+              <th></th>
+            </tr>
+            </thead>
+            <tbody>
+              @if (sortedBoardMembers$ | async; as boardMembers) {
+                @for (boardMember of boardMembers; let i = $index; track boardMember.id) {
+                  <tr [ngClass]="{ 'owner-row': boardMember.memberId === board.ownerId }">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ boardMember.fullName }}</td>
+                    <td>{{ boardMember.roleName }}</td>
+                    <td>{{ boardMember.username }}</td>
+                    <td>{{ boardMember.email }}</td>
+                    <td>{{ boardMember.joinedAt | date: 'short' }}</td>
+                    <td>
+                      @if (boardMember.memberId !== board.ownerId) {
+                        <div class="common-icon" (click)="onDeleteBoardMember(boardMember.memberId)">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                        </div>
+                      }
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

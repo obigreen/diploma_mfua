@@ -1,0 +1,8 @@
+<div class="archived-columns container">
+  <app-section-header [title]="title" [breadcrumbs]="breadcrumbs"></app-section-header>
+
+  @if (archivedColumns$ | async; as archivedColumns) {
+    <app-archive-list [type]="'boards'" [items]="archivedColumns" (restore)="onRestoreColumn($event)"
+                      (delete)="onDeleteColumn($event)"></app-archive-list>
+  }
+</div>

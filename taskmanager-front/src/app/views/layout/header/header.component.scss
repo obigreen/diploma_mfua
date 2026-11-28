@@ -1,0 +1,187 @@
+@use "../../../../styles/variables" as vars;
+
+.header {
+  height: 60px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+
+  .burger {
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--icon-color);
+  }
+
+  .wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .notifications {
+    position: relative;
+
+    .notification {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      width: 15px;
+      height: 15px;
+      font-size: 11px;
+      text-align: center;
+      color: #ffffff;
+      border-radius: 50%;
+      background-color: var(--accent-text-color);
+    }
+  }
+
+  .profile-info {
+    position: relative;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--text-color);
+
+    &.active {
+      background-color: var(--hover-background);
+      border-radius: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background-color: #4D5052;
+      border-radius: 100%;
+
+      background-size: cover;
+      background-position: center center;
+    }
+
+    &:hover {
+      background-color: var(--hover-background);
+      border-radius: 10px;
+    }
+
+    .profile-menu {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      padding: 8px 0;
+      width: 200px;
+      background-color: var(--background-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      z-index: 99;
+
+      .profile-menu-item {
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: var(--hover-background);
+        }
+      }
+    }
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 600px;
+  width: 94%;
+  background: var(--sidebar-background);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 10px;
+  z-index: 99999;
+
+  .cross-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--text-color);
+    cursor: pointer;
+  }
+
+  .modal-title {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-color);
+    }
+
+    input {
+      padding: 8px;
+      width: 100%;
+      color: var(--text-color);
+      background-color: var(--background-color);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      resize: none;
+
+      &:focus {
+        outline: 2px solid var(--hover-background);
+      }
+
+      &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .active-session {
+    padding: 10px;
+    background-color: var(--hover-background);
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+
+    .btn {
+      max-width: 100%;
+    }
+  }
+
+  .secondary {
+    background: #eee;
+  }
+}

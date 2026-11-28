@@ -1,0 +1,114 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .board-actions {
+    display: grid;
+    grid-template-columns: max-content max-content max-content 1fr;
+    grid-template-rows: 36px;
+    gap: 4px;
+    margin-bottom: 20px;
+
+    .btn {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  }
+
+  .search-input {
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+    height: 36px;
+
+    i {
+      position: absolute;
+      top: 50%;
+      left: 8px;
+      transform: translateY(-50%);
+      color: var(--text-color);
+      opacity: .5;
+    }
+
+    input {
+      margin-bottom: 10px;
+      padding: 6px 10px 6px 30px;
+      width: 100%;
+      height: 36px;
+      color: var(--text-color);
+      background-color: var(--background-color);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+
+      &:focus {
+        outline: 2px solid var(--hover-background);
+      }
+    }
+
+    &.user-input {
+      margin-bottom: 20px;
+    }
+  }
+
+  .board-content {
+    padding: 0 12px;
+    position: relative;
+    flex-grow: 1;
+
+    .board-columns {
+      padding: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-color: #fff6 #00000026;
+      scrollbar-width: auto;
+      gap: 10px;
+
+      .new-column {
+        min-width: 270px;
+        width: 270px;
+        height: 54px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        color: var(--text-color);
+        background-color: var(--hover-background);
+        border-radius: 10px;
+        cursor: pointer;
+
+        &:hover {
+          opacity: .7;
+        }
+
+        &.creating-column {
+          padding: 0 10px;
+          background-color: var(--sidebar-background);
+          border: 1px solid var(--border-color);
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .board {
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+  }
+}

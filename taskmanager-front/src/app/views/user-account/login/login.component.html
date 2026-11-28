@@ -1,0 +1,26 @@
+<div class="common-form" [formGroup]="loginForm">
+  <div (click)="toggleTheme()" class="common-icon switch-theme">
+    <i class="fa fa-sun" aria-hidden="true"></i>
+  </div>
+  <div class="form-wrapper">
+    <h2 class="form-title">Вход в систему</h2>
+    <form class="form">
+      <div class="form-group">
+        <label for="usernameOrEmail">Логин или Email</label>
+        <div class="input-group">
+          <input id="usernameOrEmail" type="text" placeholder="Введите логин или email" formControlName="usernameOrEmail"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <div class="input-group">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" placeholder="Введите пароль" formControlName="password"/>
+          <button type="button" class="common-icon toggle-password" (click)="togglePasswordVisibility()">
+            <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit" (click)="onLogin()">Войти</button>
+    </form>
+  </div>
+</div>

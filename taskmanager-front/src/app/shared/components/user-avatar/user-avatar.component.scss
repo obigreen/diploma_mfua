@@ -1,0 +1,56 @@
+.user-avatar {
+  padding: 2px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background-color: #bfbfbf;
+  border-radius: 4px;
+
+  &.small {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 2px;
+
+    .initials {
+      font-size: 10px;
+
+      &::before {
+        width: 8px;
+        height: 1px;
+      }
+    }
+  }
+
+  &.big {
+    width: 36px;
+    height: 36px;
+
+    .initials {
+      font-size: 15px;
+
+      &::before {
+        width: 10px;
+        height: 2px;
+      }
+    }
+  }
+
+  .initials {
+    position: relative;
+    max-width: max-content;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 13px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 10px;
+      height: 2px;
+      background-color: #1e293b;
+    }
+  }
+}

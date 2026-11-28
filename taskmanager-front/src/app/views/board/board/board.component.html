@@ -1,0 +1,38 @@
+<div class="board container">
+  @if (selectedBoard$ | async; as board) {
+    <app-section-header [title]="board.title" [breadcrumbs]="breadcrumbs"></app-section-header>
+    <div class="board-actions" *hasRole="['admin', 'super-admin']">
+      <a [routerLink]="['/board/' + board.id + '/board-admin']" class="btn btn-success">Администрирование</a>
+      <a [routerLink]="['/board/' + board.id + '/columns-archive']" class="btn btn-secondary">Архив колонок</a>
+      <a [routerLink]="['/board/' + board.id + '/cards-archive']" class="btn btn-secondary">Архив карточек</a>
+      <div class="search-input">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearch($event)" placeholder="Поиск по задачам..."/>
+      </div>
+    </div>
+    <div class="search-input user-input" *hasRole="['user']">
+      <i class="fa fa-search" aria-hidden="true"></i>
+      <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearch($event)" placeholder="Поиск по задачам..."/>
+    </div>
+  }
+  <div class="board-content">
+    <div class="board-columns">
+      @if (columns$ | async; as columns) {
+        @for (column of columns; track column.id) {
+          <app-column [boardId]="boardId" [column]="column" [columns]="columns" [cards]="filteredCards$ | async | filterByColumn: column.id"></app-column>
+        }
+      }
+      @if (!isCreatingColumn) {
+        <div class="column new-column" (click)="toggleColumnCreation()" *hasRole="['admin', 'super-admin']">
+          <i class="fa fa-plus" aria-hidden="true"></i> Создать колонку
+        </div>
+      } @else {
+        <div class="column new-column creating-column" *hasRole="['admin', 'super-admin']">
+          <app-inline-input [placeholder]="'Введите название колонки'" [maxLength]="20"
+                            (confirm)="onCreateColumn($event)"
+                            (cancel)="toggleColumnCreation()"/>
+        </div>
+      }
+    </div>
+  </div>
+</div>

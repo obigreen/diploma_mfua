@@ -1,0 +1,13 @@
+<div class="section-header">
+  <h2 class="section-header-title">{{ title }}</h2>
+  <ul class="section-breadcrumbs">
+    <li class="section-breadcrumb" routerLinkActive="active">
+      <a [routerLink]="['/main']">Главная</a>
+    </li>
+    @for (item of breadcrumbs; let i = $index; track i) {
+      <li class="section-breadcrumb" [class.active]="isActive(item.url)">
+        <a [routerLink]="item.url">{{ item.label }}</a>
+      </li>
+    }
+  </ul>
+</div>

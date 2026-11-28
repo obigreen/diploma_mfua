@@ -1,0 +1,55 @@
+<div class="sidebar" [class.closed]="!isSidebarOpen">
+  <div class="logo">
+    <img [src]="logoSrc" alt="Логотип">
+    <div class="common-icon sidebar-toggle" (click)="toggleSidebar()">
+      <i [class]="'fa fa-chevron-' + (isSidebarOpen ? 'left' : 'right')" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <nav class="navigation">
+    <ul class="navigation-list">
+      <li class="navigation-item" routerLinkActive="active">
+        <a [routerLink]="['main']" class="navigation-link">
+          <i class="fas fa-home"></i> Главная
+        </a>
+      </li>
+      <li class="navigation-item" routerLinkActive="active" *hasRole="['super-admin']">
+        <a [routerLink]="['admin/users']" class="navigation-link">
+          <i class="fa fa-users" aria-hidden="true"></i> Пользователи
+        </a>
+      </li>
+      <li class="navigation-item" routerLinkActive="active">
+        <a [routerLink]="['/boards']" class="navigation-link">
+          <i class="fa fa-columns" aria-hidden="true"></i> Доски
+        </a>
+      </li>
+      <li class="navigation-item" routerLinkActive="active">
+        <a [routerLink]="['/time-tracking']" class="navigation-link">
+          <i class="fa fa-clock"></i> Учет времени
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="sidebar-title">
+    <span>Мои доски</span>
+  </div>
+  <nav class="navigation">
+    <ul class="navigation-list">
+      @if (boards$ | async; as boards) {
+        @if (boards.length > 0) {
+          @for (board of boards; track board.id) {
+            <li class="navigation-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }">
+              <a class="navigation-link" [routerLink]="['/board/', board.id]">
+                <i class="fas fa-tasks"></i> {{ board.title }}
+              </a>
+            </li>
+          }
+        } @else {
+          <li class="navigation-item no-boards">
+            <span class="navigation-link muted">Нет доступных досок</span>
+          </li>
+        }
+      }
+    </ul>
+  </nav>
+</div>

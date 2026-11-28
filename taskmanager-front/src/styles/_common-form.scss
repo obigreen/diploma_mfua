@@ -1,0 +1,98 @@
+.common-form {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-color);
+
+  .switch-theme {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  .form-wrapper {
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    background-color: var(--sidebar-background);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 0 10px;
+
+    .form-title {
+      font-size: 28px;
+      color: var(--text-color);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+
+        label {
+          font-size: 14px;
+          color: var(--text-color);
+        }
+
+        .input-group {
+          position: relative;
+
+          input {
+            padding: 8px;
+            width: 100%;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+
+            &:focus {
+              outline: 2px solid var(--hover-background);
+            }
+          }
+
+          .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            border: none;
+            background-color: transparent;
+          }
+        }
+      }
+    }
+
+    .form-hint {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-color);
+
+      a {
+        color: var(--link-color);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .common-form {
+    .switch-theme {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .form-wrapper {
+      padding: 40px 20px;
+    }
+  }
+}

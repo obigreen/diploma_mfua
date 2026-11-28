@@ -1,0 +1,23 @@
+<div class="time-tracking container">
+  <app-section-header [title]="title" [breadcrumbs]="breadcrumbs"></app-section-header>
+  <div class="user-selector">
+    <app-user-avatar [fullName]="fullName" [extraClass]="extraClass"></app-user-avatar>
+    <ng-select
+      [items]="users"
+      bindLabel="fullName"
+      bindValue="id"
+      placeholder="Выберите пользователя"
+      class="select-input"
+      [(ngModel)]="selectedUserId"
+      (ngModelChange)="onUserChange($event)"
+    ></ng-select>
+  </div>
+  @if (selectedUserId) {
+    @if (timeTrackings$ | async; as timeTrackings) {
+      <app-week-time-tracking
+        [userId]="selectedUserId" [trackings]="timeTrackings"
+      >
+      </app-week-time-tracking>
+    }
+  }
+</div>

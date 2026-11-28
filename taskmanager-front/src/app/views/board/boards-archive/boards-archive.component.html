@@ -1,0 +1,8 @@
+<div class="container">
+  <app-section-header [title]="title" [breadcrumbs]="breadcrumbs"></app-section-header>
+
+  @if (archivedBoards$ | async; as archivedBoards) {
+    <app-archive-list [type]="'boards'" [items]="archivedBoards" (restore)="onRestoreBoard($event)"
+                      (delete)="onDeleteBoard($event)"></app-archive-list>
+  }
+</div>

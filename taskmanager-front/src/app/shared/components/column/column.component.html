@@ -1,0 +1,37 @@
+<div class="column">
+  <div class="column-header">
+    @if (isEditing) {
+      <app-inline-input [initialValue]="column.title" [placeholder]="'Введите название'" [maxLength]="20"
+                        (confirm)="onUpdateColumn($event)" (cancel)="cancelColumnCreation()"/>
+    } @else {
+      <h3 class="column-title">{{ column.title }}</h3>
+      <div class="column-actions" *hasRole="['admin', 'super-admin']">
+        <div class="common-icon column-edit" (click)="onEditClick()">
+          <i class="fa fa-pencil" aria-hidden="true"></i>
+        </div>
+        <div class="common-icon column-archive" (click)="onArchiveColumn(column.id)">
+          <i class="fa fa-archive" aria-hidden="true"></i>
+        </div>
+      </div>
+    }
+  </div>
+  @if (columnCards.length > 0) {
+    <div class="column-body">
+      @for (card of columnCards; track card.id) {
+        <app-card [boardId]="boardId" [card]="card" [columns]="columns"></app-card>
+      }
+    </div>
+  }
+  <div class="column-footer">
+    @if (!isCreatingCard) {
+      <div class="card new-card" (click)="isCreatingCard = true">
+        <i class="fa fa-plus" aria-hidden="true"></i> Создать карточку
+      </div>
+    } @else {
+      <div class="card new-card creating-card">
+        <app-inline-input [placeholder]="'Введите название'" [maxLength]="50" (confirm)="onCreateCard($event)"
+                          (cancel)="cancelCardCreation()"/>
+      </div>
+    }
+  </div>
+</div>

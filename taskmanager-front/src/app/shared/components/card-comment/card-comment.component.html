@@ -1,0 +1,28 @@
+<div class="user-action comment" style="margin-top: 10px;">
+  @if (currentUser$ | async; as user) {
+    <app-user-avatar [fullName]="commentator?.fullName ?? 'Удалённый пользователь'"></app-user-avatar>
+    <div class="user-comment-info">
+      <div class="wrapper">
+        <h4 class="user-full-name">{{ commentator?.fullName }}</h4>
+        <p class="user-comment-date">{{ cardComment.createdAt | date: 'dd.MM.yyyy, hh:mm' }}</p>
+      </div>
+      <div class="comment-block">
+        @if (isEditing) {
+          <quill-editor [(ngModel)]="editedContent" [modules]="editorModules" placeholder="Введите комментарий"></quill-editor>
+          <div class="comment-actions edit-comment">
+            <button (click)="onUpdateComment()" class="btn btn-primary">Сохранить</button>
+            <button (click)="cancelEdit()" class="btn btn-danger">Отмена</button>
+          </div>
+        } @else {
+          <div class="content" [innerHTML]="cardComment.text"></div>
+          @if (user?.userId === commentator?.memberId) {
+            <div class="comment-actions">
+              <a type="submit" class="comment-action" (click)="startEdit()">Изменить</a>
+              <a type="button" class="comment-action" (click)="onDeleteComment()">Удалить</a>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

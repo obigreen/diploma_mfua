@@ -1,0 +1,75 @@
+<div class="header">
+  <div class="wrapper">
+<!--    <div class="notifications">-->
+<!--      <span class="notification">5</span>-->
+<!--      <div class="common-icon">-->
+<!--        <i class="fa fa-bell" aria-hidden="true"></i>-->
+<!--      </div>-->
+<!--    </div>-->
+    <div (click)="toggleTheme()" class="common-icon switch-theme">
+      <i class="fa fa-sun" aria-hidden="true"></i>
+    </div>
+    <div class="profile-info" (click)="toggleMenu()" tabindex="0" (blur)="closeMenu()" [class.active]="menuOpen">
+      @if (currentUser$ | async; as user) {
+        <app-user-avatar [fullName]="user?.fullName ?? 'Удалённый пользователь'"></app-user-avatar>
+        <div class="username"> {{ user.fullName }}</div>
+        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+      }
+
+      @if (menuOpen) {
+        <ul class="profile-menu">
+          <li class="profile-menu-item" (click)="openProfileModal()">
+            <i class="fa fa-user" aria-hidden="true"></i> Профиль
+          </li>
+          <li class="profile-menu-item" (click)="onLogout()">
+            <i class="fa fa-sign-out" aria-hidden="true"></i> Выйти из системы
+          </li>
+        </ul>
+      }
+    </div>
+  </div>
+</div>
+
+@if (isProfileModalOpen) {
+  <div class="modal-backdrop" (click)="closeProfileModal()"></div>
+
+  <div class="modal">
+    <div class="cross-icon" (click)="closeProfileModal()">
+      <i class="fa fa-times" aria-hidden="true"></i>
+    </div>
+
+    <h3 class="modal-title">Профиль</h3>
+    @if (currentUser$ | async; as user) {
+      <form class="profile-form" [formGroup]="userForm" (ngSubmit)="onSubmitProfile(user.userId)">
+        <label>
+          Имя:
+          <input type="text" formControlName="firstName"/>
+        </label>
+
+        <label>
+          Фамилия:
+          <input type="text" formControlName="lastName"/>
+        </label>
+
+        <label>
+          Username:
+          <input type="text" formControlName="username"/>
+        </label>
+
+        <label>
+          Email:
+          <input type="email" formControlName="email"/>
+        </label>
+      </form>
+<!--      <div class="active-session">-->
+<!--        <h3 class="modal-title">Активные сессии</h3>-->
+<!--      </div>-->
+      <div class="modal-actions">
+        <button class="btn btn-success" type="button">Сменить пароль</button>
+        <button class="btn btn-primary" type="submit" [disabled]="!userForm.valid" (click)="onSubmitProfile(user.userId)">
+          Сохранить
+        </button>
+      </div>
+    }
+  </div>
+}

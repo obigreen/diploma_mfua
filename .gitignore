@@ -1,0 +1,22 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/coverage/
+**/.angular/
+**/out-tsc/
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment files. Keep example templates in the repository.
+**/.env
+**/*.env
+**/.env.*
+**/*.env.*
+!**/*.env.example
+
+# Logs
+*.log

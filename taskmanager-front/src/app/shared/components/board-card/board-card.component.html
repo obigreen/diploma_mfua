@@ -1,0 +1,12 @@
+<div class="board-card" [routerLink]="['/board/' + board.id]">
+  <h3 class="board-card-title">{{ board.title }}</h3>
+  <p class="board-card-description">{{ board.description }}</p>
+  <div class="board-card-action" *hasRole="['admin', 'super-admin']">
+    <div class="common-icon board-card-edit" (click)="onEditClick($event)">
+      <i class="fa fa-pencil" aria-hidden="true"></i>
+    </div>
+    <div class="common-icon board-card-archive" (click)="onArchiveClick($event)">
+      <i class="fa fa-archive" aria-hidden="true"></i>
+    </div>
+  </div>
+</div>

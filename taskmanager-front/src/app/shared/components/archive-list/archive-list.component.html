@@ -1,0 +1,19 @@
+@if (items.length > 0) {
+  <ul class="archived-list">
+    @for (item of items; track item.id) {
+    <li class="archived-item">
+      <h3 class="archived-item-title">{{ item.title }}</h3>
+      <div class="archived-actions">
+        <div class="common-icon" (click)="restore.emit(item.id)">
+          <i class="fa fa-repeat" aria-hidden="true"></i>
+        </div>
+        <div class="common-icon" (click)="delete.emit(item.id)">
+          <i class="fa fa-trash" aria-hidden="true"></i>
+        </div>
+      </div>
+    </li>
+    }
+  </ul>
+} @else {
+  <p class="archived-text">В архиве ничего нет</p>
+}

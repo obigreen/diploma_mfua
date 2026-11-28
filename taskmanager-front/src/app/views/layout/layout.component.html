@@ -1,0 +1,12 @@
+<div class="layout" [class.sidebar-closed]="!isSidebarOpen">
+  <app-sidebar class="app-sidebar" [class.closed]="!isSidebarOpen"/>
+
+  <div class="content-wrapper">
+    <app-header/>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+</div>

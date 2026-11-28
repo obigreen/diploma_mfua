@@ -1,0 +1,13 @@
+<div class="inline-input">
+  <input type="text" [(ngModel)]="value" [placeholder]="placeholder" [maxlength]="maxLength" (keydown.enter)="onConfirm()"
+         (keydown.escape)="onCancel()"/>
+
+  <div class="inline-actions">
+    <div class="common-icon confirm" (click)="onConfirm()">
+      <i class="fa" [ngClass]="confirmIcon"></i>
+    </div>
+    <div class="common-icon cancel" (click)="onCancel()">
+      <i class="fa" [ngClass]="cancelIcon"></i>
+    </div>
+  </div>
+</div>

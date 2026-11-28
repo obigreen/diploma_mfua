@@ -1,0 +1,82 @@
+<div class="boards container">
+  <app-section-header [title]="title" [breadcrumbs]="breadcrumbs"></app-section-header>
+  <div class="board-actions" *hasRole="['admin', 'super-admin']">
+    <a [routerLink]="['/boards/archive']" class="btn btn-secondary">Архив досок</a>
+  </div>
+  <div class="board-cards">
+    <div class="board-card new-board-card" (click)="openModal()" *hasRole="['admin', 'super-admin']">Создать доску</div>
+    @if (boards$ | async; as boards) {
+      @if (boards.length > 0) {
+        @for (board of boards; track board.id) {
+          <app-board-card [board]="board" (archive)="onArchiveBoard($event)" (edit)="openEditModal($event)"></app-board-card>
+        }
+      } @else {
+        <p class="archived-text" *hasRole="['user']">Нет доступных досок</p>
+      }
+    }
+  </div>
+
+  <!-- Модалка создания доски -->
+  @if (modalOpen) {
+    <div class="modal-backdrop" (click)="closeModal()"></div>
+
+    <div class="modal">
+      <h3 class="modal-title">Создать доску</h3>
+
+      <form (ngSubmit)="onCreateBoard()" #boardForm="ngForm">
+        <label>
+          Название:
+          <input name="title" [(ngModel)]="newBoard.title" maxlength="50" required/>
+        </label>
+
+        <label>
+          Описание:
+          <textarea name="description" placeholder="Введите описание доски (опционально)"
+                    [(ngModel)]="newBoard.description" maxlength="100"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="!boardForm.valid">Создать</button>
+          <button type="button" class="btn btn-danger" (click)="closeModal()">Отмена</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (editModalOpen) {
+    <div class="modal-backdrop" (click)="closeEditModal()"></div>
+
+    <div class="modal">
+      <h3 class="modal-title">Редактировать доску</h3>
+
+      <form (ngSubmit)="onUpdateBoard()" #editForm="ngForm">
+        <label>
+          Название:
+          <input name="title" [(ngModel)]="editBoard.title" maxlength="50" required/>
+        </label>
+
+        <label>
+          Описание:
+          <textarea name="description" placeholder="Введите описание доски (опционально)" maxlength="100"
+                    [(ngModel)]="editBoard.description"></textarea>
+        </label>
+
+        <!--        @if (admins.length > 0) {-->
+        <!--          <label>-->
+        <!--            Владелец:-->
+        <!--            <select name="ownerId" [(ngModel)]="editBoard.ownerId">-->
+        <!--              @for (admin of admins; track admin.id) {-->
+        <!--                <option [value]="admin.id">{{ admin.username }}</option>-->
+        <!--              }-->
+        <!--            </select>-->
+        <!--          </label>-->
+        <!--        }-->
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="!editForm.valid">Сохранить</button>
+          <button type="button" class="btn btn-danger" (click)="closeEditModal()">Отмена</button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

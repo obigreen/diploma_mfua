@@ -1,0 +1,21 @@
+@media screen and (max-width: 1300px) {
+  .boards {
+    .board-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+
+      .board-card {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .boards {
+    .board-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+}

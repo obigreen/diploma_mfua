@@ -1,0 +1,38 @@
+@if (currentStartOfWeek && currentEndOfWeek) {
+  <div class="week-nav">
+    <button (click)="previousWeek()">←</button>
+    <span class="week-label">
+    {{ currentStartOfWeek | date: 'd MMM' }} – {{ currentEndOfWeek | date: 'd MMM, y' }}
+  </span>
+    <button (click)="nextWeek()">→</button>
+  </div>
+}
+
+<div class="weekly-tracking-container">
+  <ul class="week-items">
+    @for (day of daysOfWeekEntries; track day.date) {
+      <li class="week-item" [ngClass]="{ 'weekend': isWeekend(day.date) }">
+        <div class="wrapper">
+          <p class="day">{{ day.date | date: 'EE, d' }}</p>
+          <p class="day-summary" [ngClass]="getTimeColorClass(day.totalTime.hours, day.totalTime.minutes)">
+            {{ (day.totalTime?.hours ? day.totalTime.hours + 'ч ' : '') + (day.totalTime?.minutes ? day.totalTime.minutes + 'м ' : '') || '0ч ' }}of 8h
+          </p>
+        </div>
+
+        @if (day.entries.length > 0) {
+          @for (entry of day.entries; track entry.id) {
+            <a [routerLink]="['/board', entry.boardId]" [queryParams]="{ card: entry.boardCardId }" class="card-item" target="_blank">
+              <span class="card-name">Задача-{{entry.boardCardId}}</span>
+              <span class="time">
+                    {{ entry.totalTime.hours ? entry.totalTime.hours + 'ч' : '' }}
+                {{ entry.totalTime.minutes ? entry.totalTime.minutes + 'м' : '' }}
+              </span>
+            </a>
+          }
+        } @else {
+          <span class="empty">нет данных</span>
+        }
+      </li>
+    }
+  </ul>
+</div>
