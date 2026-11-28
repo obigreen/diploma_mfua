@@ -10,17 +10,24 @@
 
 ## Локальный запуск
 
-Нужны Node.js, Yarn, npm и PostgreSQL. Создайте в PostgreSQL базу `task_manager`.
+Нужны Node.js 22, Yarn, npm и PostgreSQL. Если базы `task_manager` ещё нет, создайте её (подставьте своего пользователя PostgreSQL при необходимости):
 
-В первом терминале подготовьте и запустите backend:
+```bash
+createdb -U postgres -h localhost task_manager
+```
+
+В первом терминале подготовьте backend:
 
 ```bash
 cd taskmanager-back
 cp .development.env.example .development.env
-# Укажите параметры локальной PostgreSQL и SMTP в .development.env
-yarn install
+# Заполните POSTGRES_*, замените JWT-секреты и задайте BOOTSTRAP_* в .development.env
+yarn install --frozen-lockfile
+yarn bootstrap:local-user
 yarn start:dev
 ```
+
+Команда `bootstrap:local-user` создаёт роль `user`, если её ещё нет, и подтверждённую локальную учётную запись без отправки письма. Для обычного локального входа SMTP не нужен. Регистрация и восстановление по email требуют отдельной настройки почты и ссылок в backend. Не публикуйте `.development.env`; сохраните выбранные логин и пароль отдельно.
 
 Во втором терминале запустите frontend:
 
