@@ -13,6 +13,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {updateUser} from '../../../store/users/user.actions';
 import {UpdateUser} from '../../../types/update-user.type';
 import {ToastrService} from 'ngx-toastr';
+import {environment} from '../../../../environments/environment';
 
 @Component({
   standalone: true,
@@ -26,6 +27,7 @@ import {ToastrService} from 'ngx-toastr';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements OnInit {
+  readonly environment = environment;
   userForm!: FormGroup;
   originalUserData!: any;
   menuOpen: boolean = false;
@@ -108,6 +110,7 @@ export class HeaderComponent implements OnInit {
    * @returns {void}
    */
   toggleMenu(): void {
+    if (environment.demoMode) return;
     this.menuOpen = !this.menuOpen;
   }
 

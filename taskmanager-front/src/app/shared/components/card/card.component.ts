@@ -11,7 +11,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {BoardMember} from '../../../types/board-member.type';
 import {CardSelectComponent} from '../card-select/card-select.component';
 import {ru} from 'date-fns/locale';
-import {formatDistanceToNow} from 'date-fns';
+import {formatDistanceToNowStrict} from 'date-fns';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 import {Column} from '../../../types/column.type';
 import {AsyncPipe, DatePipe, NgClass} from '@angular/common';
@@ -318,7 +318,7 @@ export class CardComponent implements OnInit, OnChanges, OnDestroy {
    * @returns {string} Отформатированная строка с указанием прошедшего времени
    */
   getCreatedOrUpdatedAgo(date: string): string {
-    return formatDistanceToNow(new Date(date), {addSuffix: true, locale: ru});
+    return formatDistanceToNowStrict(new Date(date), {addSuffix: true, locale: ru});
   }
 
   /**

@@ -22,6 +22,21 @@
     gap: 20px;
   }
 
+  .demo-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--sidebar-text-color);
+    font-size: 13px;
+
+    i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #35ad72;
+    }
+  }
+
   .notifications {
     position: relative;
 

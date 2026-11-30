@@ -23,7 +23,7 @@
           <p class="card-short-info-text"> Автор
             <span>{{ cardCreator.fullName }}</span> {{ getCreatedOrUpdatedAgo(card.createdAt) }} </p>
         }
-        <p class="card-short-info-text">Обновлено около {{ getCreatedOrUpdatedAgo(card.createdAt) }}</p>
+        <p class="card-short-info-text">Обновлено {{ getCreatedOrUpdatedAgo(card.updatedAt) }}</p>
       </div>
       <div class="modal-header">
         @if (isEditing) {

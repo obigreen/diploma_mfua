@@ -10,6 +10,7 @@ import {selectAllBoards} from '../../../store/boards/boards.selectors';
 import {AsyncPipe} from '@angular/common';
 import {selectIsLoggedIn} from '../../../store/auth/auth.selectors';
 import {HasRoleDirective} from '../../../shared/directives/has-role.directive';
+import {environment} from '../../../../environments/environment';
 
 @Component({
   standalone: true,
@@ -72,7 +73,8 @@ export class SidebarComponent implements OnInit {
    * @returns {void}
    */
   updateLogo(theme: string): void {
-    this.logoSrc = `/assets/images/${theme === 'dark-theme' ? 'logo-dark.svg' : 'logo-light.svg'}`;
+    const logoFile = theme === 'dark-theme' ? 'logo-dark.svg' : 'logo-light.svg';
+    this.logoSrc = environment.demoMode ? `assets/images/${logoFile}` : `/assets/images/${logoFile}`;
   }
 
   /**

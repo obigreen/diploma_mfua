@@ -5,6 +5,8 @@ import {provideAnimations} from '@angular/platform-browser/animations';
 import {provideToastr} from 'ngx-toastr';
 import {provideHttpClient, withInterceptors} from '@angular/common/http';
 import {authTokenInterceptor} from './core/auth/auth.interceptor';
+import {blockDemoNetworkInterceptor} from './core/demo/block-demo-network.interceptor';
+import {environment} from '../environments/environment';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 import {provideStore} from '@ngrx/store';
 import {provideEffects} from '@ngrx/effects';
@@ -31,7 +33,9 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'ru' },
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authTokenInterceptor])),
+    provideHttpClient(withInterceptors([
+      environment.demoMode ? blockDemoNetworkInterceptor : authTokenInterceptor
+    ])),
     provideAnimations(),
     importProvidersFrom(NgxDaterangepickerMd.forRoot()),
     provideToastr({
@@ -40,7 +44,7 @@ export const appConfig: ApplicationConfig = {
       preventDuplicates: true
     }),
     provideStore(appReducers),
-    provideEffects([
+    provideEffects(environment.demoMode ? [] : [
       AuthEffects,
       UserEffects,
       BoardsEffects,

@@ -3,7 +3,7 @@ name: Deploy frontend to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - demo
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
         working-directory: taskmanager-front
 
       - name: Build frontend for GitHub Pages
-        run: npm run build -- --configuration production --base-href /diploma_mfua/
+        run: npm run build:demo -- --base-href /diploma_mfua/
         working-directory: taskmanager-front
 
       - name: Add Angular route fallback

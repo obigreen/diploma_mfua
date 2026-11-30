@@ -3,13 +3,15 @@ import {LayoutComponent} from './views/layout/layout.component';
 import {AuthGuard} from './core/auth/guards/auth.guard';
 import {TimeTrackingComponent} from './views/time-tracking/time-tracking.component';
 import {MainComponent} from './views/main/main.component';
+import {environment} from '../environments/environment';
 
-export const routes: Routes = [
+const applicationRoutes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    canActivate: [AuthGuard],
+    canActivate: environment.demoMode ? [] : [AuthGuard],
     children: [
+      ...(environment.demoMode ? [{path: '', pathMatch: 'full' as const, redirectTo: 'main'}] : []),
       {
         path: 'main', component: MainComponent, title: 'Главная | TaskManager'
       },
@@ -32,3 +34,7 @@ export const routes: Routes = [
   },
   {path: '**', redirectTo: 'boards'}
 ];
+
+export const routes: Routes = environment.demoMode
+  ? [applicationRoutes[0], {path: '**', redirectTo: 'main'}]
+  : applicationRoutes;
